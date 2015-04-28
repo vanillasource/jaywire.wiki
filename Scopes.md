@@ -17,7 +17,7 @@ and is therefore not dependent on any external states.
 #### Dedicated objects
 
 To always create a new object each time it is requested as a dependency, simply write
-a method into the _Module_ that instantiates an object
+a method into the _Module_ that instantiates an object:
 
 ```java
 public MyService getMyService() {
@@ -47,7 +47,8 @@ the created object.
 
 Note also, that the actual Supplier class will be used as key, therefore
 **you may not reuse the same Supplier class in other scopes**, or else
-those other methods will also return the same singleton instance.
+those other methods will also return the same singleton instance. To avoid
+problems, just write a new Lambda expression for each usage.
 
 ### Dynamic scopes
 
@@ -60,6 +61,8 @@ To define such a dependency in a service, one can use the standard Java Supplier
 again:
 
 ```java
+import java.util.function.Supplier;
+
 public class UserService {
    private Supplier<User> currentUserSupplier;
 
@@ -98,7 +101,8 @@ public Supplier<Profiler> getProfilerSupplier() {
 
 Request scope is usually used in web contexts to delimit one user request. The
 default implementation in the _Standalone Module_ works by providing an
-_open()_ and _close()_ method that has to be manually called to delimit one
+_open()_ and _close()_ method on the scope object (that can be access through the
+_getRequestScope()_ method in the _Module_) that has to be manually called to delimit one
 request. Please visit the [[Integration]] section to see how it integrates
 with existing web frameworks.
 
