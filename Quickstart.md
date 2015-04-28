@@ -34,9 +34,9 @@ public class MyAppModule extends StandaloneModule {
 }
 ```
 
-In this example there is a Database, ServiceA and ServiceB, all of them singletons. Singleton here means, that they will only be instantiated once for an AppModule instance. To find out more about scopes go to [[Scopes]]. Dependencies are "injected" by simply calling the appropriate method and supplying them as parameters to objects.
+In this example there is a Database, ServiceA and ServiceB, all of them singletons. Singleton here means, that they will only be instantiated once for an MyAppModule instance. To find out more about scopes go to [[Scopes]]. Dependencies are "injected" by simply calling the appropriate method and supplying them as parameters to objects.
 
-You can use the _AppModule_ then at the "top" of your application to start processing:
+You can use the _MyAppModule_ then at the "top" of your application to start processing:
 
 ```java
 public class MyApp {
