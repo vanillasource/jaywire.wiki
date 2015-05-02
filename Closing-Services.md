@@ -17,7 +17,7 @@ public class MyAppModule extends StandaloneModule {
 ```
 
 The `closeWithModule()` method registers the object instance to be closed together with
-the Module. All registered objects will be kept in a list inside the module and will be closed together with the module itself.
+the Module. All registered objects will be kept in a list inside the module therefore will not be garbage collected as long as the module is referenced.
 
 Use the try-with-resources construct to be sure to close all resources:
 
