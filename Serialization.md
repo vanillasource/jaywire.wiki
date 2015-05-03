@@ -11,6 +11,8 @@ public class SomeWebPage implements Serializable {
    public SomeWebPage(Supplier<SomeService> someServiceSupplier) {
       this.someServiceSupplier = someServiceSupplier;
    }
+
+   ...
 }
 ```
 
