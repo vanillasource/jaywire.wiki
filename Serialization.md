@@ -33,5 +33,5 @@ Then `SomeWebPage` becomes serializable. The returned `Supplier` instance is by 
 
 Serialization is achieved by separating the Supplier object from its context, which means the Supplier will not pull the lambda expression with it (the lambda expression does not need to be serializable), nor will it serialize the scope or the module objects. It will just contain some information on how to find the actual Scope and Factory objects, which will all be stored in a static state. The references to these objects will be weak, so they can be garbage collected.
 
-As the supplier is not static and does depend on an actual context, like the actual Scope object, or the Module object, the supplier **can not be sent to another JVM**. It can only be deserialized to the JVM it originally came from, where the same Scope and Module objects are still present. If not, deserialization will fail with an exception.
+As the supplier is not static and does depend on an actual context, like the actual Scope object, or the Module object, the supplier **can not be sent to another JVM**. It can only be deserialized back to the JVM it originally came from, where the same Scope and Module objects are still present. If not, deserialization will fail with an exception.
 
