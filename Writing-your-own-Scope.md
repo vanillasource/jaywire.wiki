@@ -71,4 +71,6 @@ public class MyAppModule extends SparkModule implements MySpecialScopeModule, Se
 ```
 ### Serialization
 
-To make your Scope serialization compatible check out the chapter on [[Serialization]].
+To make your Scope serialization compatible, meaning to make the `Supplier` object returned by `apply()` serializable, you just have to extend the interface `SeparatingScope` instead of `Scope`. This interface redefines the `apply()` method to return a special Supplier implementation that stores its captured parameters in a static scope, and references them only indirectly so as to avoid pulling them into the serialization process.
+
+For more information please visit [[Serialization]].
