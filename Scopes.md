@@ -1,5 +1,5 @@
 Scopes are a mechanism by which the instantiation of objects is controlled. Each
-scope may only have at most one instance of any given _kind_ of class. 
+scope controls instantiation based on the _kind_ of object to create. 
 
 JayWire implements the usual scopes:
 
@@ -30,7 +30,7 @@ is called "Dependent" scope.
 
 #### Singleton objects
 
-Singleton objects are only created once inside a _Module_ instance, and then the same
+Singleton objects are only created once (for each _kind_) inside a _Module_ instance, and then the same
 instance is returned on subsequent calls. They are garbage collected together with the
 _Module_ object.
 
@@ -40,15 +40,14 @@ public Database getDatabase() {
 }
 ```
 
-Note, that the _singleton()_ method takes a _Supplier<T>_ parameter, which can be
-implemented using a _Lambda_ expression. This is essentially a factory which will
-only be used once to create an object, and then will be used as a key to identify
-the created object.
+Note, that the _singleton()_ method takes a _Factory<T>_ parameter, which can be
+implemented using a _Lambda_ expression. This factory will
+only be used once to create an object, and then will be re-used only as a key which carries which _kind_ of object it would produce.
 
-Note also, that the actual Supplier class will be used as key, therefore
-**you may not reuse the same Supplier class in other scopes**, or else
-those other methods will also return the same singleton instance. To avoid
-problems, just write a new Lambda expression for each usage.
+Note that the default _Factory<T>_ takes the class of the factory itself
+as the _kind_ of object to create. This is usually what you want, however
+if you want to reuse the same factory class you might have to override the
+`getKind()` method to return an identifier of the _kind_.
 
 ### Dynamic scopes
 
@@ -57,8 +56,7 @@ boundaries. For example a singleton service may depend on a session scoped
 service/object. In this case the singleton service must be able to get
 the _current_ session scope object instance for the currently active session.
 
-To define such a dependency in a service, one can use the standard Java Supplier interface
-again:
+To define such a dependency in a service, one can use the standard Java Supplier interface:
 
 ```java
 import java.util.function.Supplier;
@@ -84,7 +82,7 @@ calls, so it always goes through the supplier to get it.
 
 Other frameworks often hide this fact by using a _Proxy_ object that looks exactly
 like a _User_, and seemingly inject a _User_, although in reality they make this lookup
-the same way.
+nonetheless.
 
 #### Thread locals
 
@@ -100,9 +98,9 @@ public Supplier<Profiler> getProfilerSupplier() {
 #### Request scope
 
 Request scope is usually used in web contexts to delimit one user request. The
-default implementation in the _Standalone Module_ works by providing an
-_open()_ and _close()_ method on the scope object (that can be access through the
-_getRequestScope()_ method in the _Module_) that has to be manually called to delimit one
+default implementation in the `StandaloneModule` works by providing an
+`open()` and `close()` methods on the scope object (that can be access through the
+`getRequestScope()` method in the _Module_) that has to be manually called to delimit one
 request. Please visit the [[Integration]] section to see how it integrates
 with existing web frameworks.
 
@@ -115,7 +113,7 @@ public Supplier<User> getUserSupplier() {
 #### Session scope
 
 The session scope is also usually used in web contexts. The default implementation
-must be manually controlled with _open()_ and _close()_ methods. Please visit
+must be manually controlled with `open()` and `close()` methods. Please visit
 the [[Integration]] page to see how it integrates with existing frameworks.
 
 ```java
