@@ -40,7 +40,7 @@ If you provide your own Scope, you should provide a way for others to depend on 
 public interface MySpecialScopeSupport {
    Scope getMySpecialScope();
 
-   default <T> T my(Supplier<T> supplier) {
+   default <T> T my(Factory<T> supplier) {
       return getMySpecialScope().get(supplier);
    }
 }
