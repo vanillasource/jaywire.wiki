@@ -1,4 +1,4 @@
-Scopes are not some magic infrastructure of JayWire (although they can become complicated), they are normal objects that are available in _modules_ the same way dependencies are, and they can be scoped the same way as other dependencies. So you don't have to define Scopes the same way JayWire does to use it together with JayWire.
+Scopes are not some magic infrastructure of JayWire (although they can become complicated), they are normal objects that are available in _modules_ the same way dependencies are, and are themselves usually singletons. You don't have to define Scopes the same way JayWire does, but you can save some work with reusing the same concepts.
 
 ### Writing the Scope object
 
