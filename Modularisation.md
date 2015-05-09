@@ -9,7 +9,7 @@ public class ModuleA extends StandaloneModule {
    }
 }
 
-public class ModuleA extends StandaloneModule {
+public class ModuleB extends StandaloneModule {
    public ServiceB getServiceB() {
       return singleton( () -> new ServiceB(...) );
    }
