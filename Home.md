@@ -9,7 +9,7 @@ A very small and lightweight dependency injection framework for Java 8 without m
 * Modular and extendable
 * Small and easy
 
-JayWire avoids any magic, that means:
+JayWire avoids magic, that means:
 
 * No classpath scanning
 * No reflection
