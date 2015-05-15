@@ -47,12 +47,12 @@ ones where the control is forwarded to an explicitly constructed page:
 public class CustomComponent extends Component {
    ...
 
-      setResponsePage(new SomePage(a));
+      setResponsePage(new SomePage(a, b));
    ...
 }
 ```
 
-Here *SomePage* is not bookmarkable, since it is taking a parameter explicitly from
+Here *SomePage* is not bookmarkable, since it is taking two parameters (_a_, and _b_) explicitly from
 the processing of the current page, so it has some non-reproducable state. Let's
 assume that SomePage also needs some services that need to be injected. In this
 case, you can define the following method in your Module:
@@ -63,8 +63,8 @@ case, you can define the following method in your Module:
       return singleton(...);
    }
 
-   public Function<A, SomePage> getSomePageFactory() {
-      return a -> new SomePage(getDatabase(), getUserService(), a);
+   public Supplier2<A, B, SomePage> getSomePageFactory() {
+      return makeSerializable((a,b) -> new SomePage(getDatabase(), getUserService(), a, b);
    }
 
    public CustomComponent getCustomComponent() {
@@ -77,19 +77,21 @@ The custom component would then look like this:
 
 ```java
 public class CustomComponent extends Component {
-   private Function<A, SomePage> somePageFactory;
+   private Supplier2<A, B, SomePage> somePageFactory;
 
-   public CustomComponent(Function<A, SomePage> somePageFactory) {
+   public CustomComponent(Supplier2<A, B, SomePage> somePageFactory) {
       this.somePageFactory = somePageFactory;
    }
    ...
 
-      setResponsePage(somePageFactory.apply(a));
+      setResponsePage(somePageFactory.get(a, b));
    ...
 ```
 
-In short, the injected services become invisible to the *CustomComponent*, it only
+In short, the injected service constructor become invisible to the *CustomComponent*, it only
 knows to forward the parameters that it needs to know about.
+
+Please also note that wicker serializes the pages usually (if it's a stateful page), so all the injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
 
 #### Bookmarkable Pages
 
