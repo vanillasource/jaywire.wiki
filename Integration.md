@@ -19,21 +19,21 @@ public class MyAppModule extends StandaloneModule implements ModuleA, ModuleB, M
 ```
 This way all modules that use singleton scope will use the provided one automatically.
 
-### Controlling the default Request and Session Scopes
+### Controlling the Request and Session Scopes
 
-The default request and session scopes both have manual `open()` and `close()` methods to control when a request or session is activated or deactivated. Both scopes are in the thread-local scope, so they hold at most one active request and one active session.
+By default JayWire comes with a `DelimitedRequestScope` and a `WeakSessionScope` implementation of the request and session scopes. These both have manual `open()` and `close()` methods to control when a request or session is activated or deactivated.
 
-To provide an integration with some web framework, you can subclass the `StandaloneModule` and extend it with listeners, handlers or call-backs to call these methods from the chosen web framework. For example the Spark integration looks like this:
+To provide an integration with some specific web framework, you can subclass the `StandaloneModule` and extend it with listeners, handlers or call-backs to call these methods from the chosen web framework. For example the Spark integration looks like this:
 
 ```java
-public class SparkModule extends StandaloneModule {
+public class SparkModule extends StandaloneModule, DelimitedRequestScopeModule, WeakSessionScopeModule {
    public class SparkModule() {
       Spark.before((request, response) -> {
-         getRequestScope().open();
+         getDelimietedRequestScope().open();
          ...
       }); 
       Spark.after((request, response) -> {
-         getRequestScope().close();
+         getDelimietedRequestScope().close();
       }); 
    }
 }
