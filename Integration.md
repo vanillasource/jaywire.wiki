@@ -26,7 +26,8 @@ By default JayWire comes with a `DelimitedRequestScope` and a `WeakSessionScope`
 To provide an integration with some specific web framework, you can subclass the `StandaloneModule` and extend it with listeners, handlers or call-backs to call these methods from the chosen web framework. For example the Spark integration looks like this:
 
 ```java
-public class SparkModule extends StandaloneModule, DelimitedRequestScopeModule, WeakSessionScopeModule {
+public class SparkModule extends StandaloneModule
+      implements DelimitedRequestScopeModule, WeakSessionScopeModule {
    public class SparkModule() {
       Spark.before((request, response) -> {
          getDelimietedRequestScope().open();
