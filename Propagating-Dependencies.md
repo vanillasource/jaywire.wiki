@@ -113,3 +113,15 @@ And the definition in a JayWire _module_ would simply be:
 ```
 
 Through these factories all the injected dependencies can be hidden, and all the user-site parameters for the construction can be made explicit.
+
+### Serialization
+
+If the produced factory needs to be serializable, you can use the `makeSerializable` method like this:
+
+```java
+   public Supplier2<String, String, SomeComponent> getSomeComponentFactory() {
+      return makeSerializable( (str1, str2) -> new SomeComponent(getServiceA(), str1, str2) );
+   }
+```
+
+The serialization of factories works the same way as the serialization of suppliers described on the [[Serialization]] page. You have to extend the interface `SerializationSupport` to use this method.
