@@ -2,6 +2,6 @@ This is a non-complete, non-objective, apples-to-oranges comparison with other D
 
 ### Functional
 
-
+[[images/jaywire-comparison.png]]
 
 ### Performance
