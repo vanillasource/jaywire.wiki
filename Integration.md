@@ -1,6 +1,5 @@
 JayWire provides the `StandaloneModule` by default which can be used to wire
-components together for a standalone program, providing some integration with its 
-environment. For example singleton and thread scopes work, but request and session scopes don't, since those would have to depend on some web framework. However, because all scopes are just normal objects these scopes can be replaced/adapted to integrate with the environment they are in.
+components together for a standalone program, using _singleton_ and _threadlocal_ scopes. For example singleton and thread scopes work, but request and session scopes don't, since those would have to depend on some web framework. However, because all scopes are just normal objects these scopes can be replaced/adapted to integrate with the environment they are in.
 
 Since all _modules_ (or _module framgents_) are usually written as interfaces (see [[Modularisation]] why that is the case), it is easy to provide an environment-specific implementation of the used scopes later, at the top of the module hierarchy.
 
