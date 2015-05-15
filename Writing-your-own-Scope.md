@@ -24,7 +24,7 @@ The `Factory<T>` is defined as:
 public interface Factory<T> extends Supplier<T> {
    T get(); // This comes from the Supplier
 
-   default Serializable getKind() {
+   default Object getKind() {
       return getClass().getName();
    }   
 }
