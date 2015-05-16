@@ -8,7 +8,7 @@ It is available under the following Maven coordinates:
 <dependency>
    <groupId>com.vanillasource.jaywire</groupId>
    <artifactId>jaywire-wicket</artifactId>
-   <version>1.0.2</version>
+   <version>1.0.3</version>
 </dependency>
 ```
 
