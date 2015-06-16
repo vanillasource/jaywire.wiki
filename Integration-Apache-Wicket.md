@@ -88,7 +88,7 @@ public class CustomComponent extends Component {
    ...
 ```
 
-In short, the injected service constructor become invisible to the *CustomComponent*, it only
+In short, the injected service constructor becomes invisible to the *CustomComponent*, it only
 knows to forward the parameters that it needs to know about.
 
 Please also note that wicker serializes the pages usually (if it's a stateful page), so all the injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
@@ -122,3 +122,11 @@ public class AppModule extends WicketModule {
 This way Wicket can instantiate the page on demand with all the dependencies given
 as specified explicitly. The construction of the page can ignore the page parameters
 if it chooses to.
+
+#### Note on Wicket Best Practices
+
+Using component factories is not considered best practice by Wicket (http://ci.apache.org/projects/wicket/guide/7.x/guide/bestpractices.html#bestpractices_12), because using components usually relies on sub-classing and customizing which can not be done if the component is coming from a factory (instead Wicket recommends reflection-based injection).
+
+However, there is a distinction (with a certain grey-area of course) between components that are generic enough that real functionality comes through sub-classing (like Buttons, Events, etc.), and components that already have specific functionality. The former components usually don't need any specific services, since they receive their function externally (sub-classing or models), and therefore can be instantiated. The latter components (like Pages themselves) are usually self-contained and therefore don't need to be sub-classed. Having a factory for these should not result in any inconvenience.
+
+
