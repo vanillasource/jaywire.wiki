@@ -91,7 +91,7 @@ public class CustomComponent extends Component {
 In short, the injected service constructor becomes invisible to the *CustomComponent*, it only
 knows to forward the parameters that it needs to know about.
 
-Please also note that wicker serializes the pages usually (if it's a stateful page), so all the injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
+Please also note that wicket serializes the pages usually (if it's a stateful page), so all the injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
 
 #### Bookmarkable Pages
 
