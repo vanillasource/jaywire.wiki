@@ -48,7 +48,7 @@ public class MyApplicationModule extends StandaloneModule implements ProxySuppor
       return proxy(getPooledConnection()).onAfter(Connection::close);
    }
 
-   public PeopleRepository() {
+   public PeopleRepository getPeopleRepository() {
       return singleton(() -> new PeopleRepository(getConnectionProxy()));
    }
 
