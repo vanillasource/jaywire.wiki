@@ -57,4 +57,16 @@ public class MyApplicationModule extends StandaloneModule implements ProxySuppor
 
 To "convert" a `Supplier` to a `Proxy`, use the `proxy()` method. The resulting `Proxy` object can be configured to perform additional tasks before or after the actual user-supplied logic is through, which in this case is to close the said connection (release it back to pool).
 
+### Auto-Closing Proxy
 
+For proxies that only want to close a resource through the `AutoCloseable` interface, there is a shortcut. This applies to the example above, so the above can be simplified to this:
+
+```java
+public class MyApplicationModule extends StandaloneModule implements ProxySupport {
+   ...
+   public Proxy<Connection> getConnectionProxy() {
+      return autoCloseProxy(getPooledConnection());
+   }
+   ...
+}
+```
