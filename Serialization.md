@@ -1,37 +1,71 @@
-All the standard scopes return a serializable _Supplier_ object on `apply()`. Of course `get()` always returns the actual constructed object, so whether that is serializable is controlled by the provider of the implementation.
+All scopes can be used to return either a concrete object, or a `Supplier`. As there are no transparent proxies, or
+other magical mechanisms employed, objects that are directly returned are serializable if the object itself is serializable.
+Please note, that if a singleton object is used directly (without a `Supplier`), then a deserialization will produce a
+new instance every time.
+
+All the standard scopes support serializable `Supplier` objects however. These will keep all guarantees of the scope that
+produced it, and are serializable even if the supplied objects are not.
 
 ### Serializable Suppliers
 
-If a dependency is defined this way:
+When using suppliers from any of the standard scopes this way:
 
 ```java
-public class SomeWebPage implements Serializable {
-   private Supplier<SomeService> someServiceSupplier;
-
-   public SomeWebPage(Supplier<SomeService> someServiceSupplier) {
-      this.someServiceSupplier = someServiceSupplier;
-   }
-
-   ...
-}
-```
-
-And then constructed like this in some _module_:
-
-```java
-default Supplier<SomeService> getSomeServiceSupplier() {
+public Supplier<SomeService> getSomeServiceSupplier() {
    return sessionScope( () -> new SomeService(...) );
 }
-
-default SomeWebPage getSomeWebPage() {
-   return new SomeWebPage(getSomeServiceSupplier());
-}
 ```
-Then `SomeWebPage` becomes serializable. The returned `Supplier` instance is by default serializable from all standard scopes. 
+Then these returned `Supplier` objects will be serializable, even if `SomeService` is not.
 
 ### Serialization details
 
-Serialization is achieved by separating the Supplier object from its context, which means the Supplier will not pull the lambda expression with it (the lambda expression does not need to be serializable), nor will it serialize the scope or the module objects. It will just contain some information on how to find the actual Scope and Factory objects, which will all be stored in a static state. The references to these objects will be weak, so they can be garbage collected.
+Serialization of suppliers is achieved by serializing the `Factory` objects that created them. These `Factory` objects
+are usually created by *lambda expressions* and may have references to the *module* object, since they directly call
+instance methods to get dependencies. Consider the following:
 
-As the supplier is not static and does depend on an actual context, like the actual Scope object, or the Module object, the supplier **can not be sent to another JVM**. It can only be deserialized back to the JVM it originally came from, where the same Scope and Module objects are still present. If not, deserialization will fail with an exception.
+```java
+public class MyAppModule extends StandaloneModule implements ProxySupport {
+    ...
+    public Proxy<Connection> getConnectionProxy() {
+       return autoCloseProxy(getConnectionSupplier());
+    }
+
+
+    public Supplier<BookRepository> getBookRepositorySupplier() {
+       return getSingletonScope().apply( () -> new BookRepository(getConnectionProxy()) );
+    }
+
+    ...
+}
+```
+
+When/if the `Supplier<BookRepository>` is serialized, the `BookRepository` object will **not** be serialized over the wire. Instead,
+the *factory*, which is the *lambda expression* in the `apply()` method, will be serialized. This means, it does not serialize
+the *object*, but the code *to be able to get the object* when deserializing. This *factory* however has a reference on
+`getConnectionProxy()` instance method, and with that it also has to keep a reference on `MyAppModule`.
+
+This `MyAppModule` will **not** be serialized together with the `Supplier` however. During deserialization, which can occur
+in the same or in a different JVM, a static instance of a `MyAppModule` needs to be found to be able to complete the
+deserialization process. The `StandaloneModule` by default make a static instance from itself available, if there was
+one, and only one instance previously created. This logic can be modified by overriding the
+`getStaticDeserializationModule()` method, for example to make your module a static singleton:
+
+```java
+public class MyAppModule extends StandaloneModule {
+   private static final MyAppModule INSTANCE = new MyAppModule();
+
+   private MyAppModule() {
+   }
+
+   public static MyAppModule getInstance() {
+      return INSTANCE;
+   }
+
+   ...
+   @Override
+   protected Object getStaticDeserializationModule() {
+      return INSTANCE;
+   }
+   ...
+```
 
