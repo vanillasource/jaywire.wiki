@@ -52,9 +52,9 @@ public class CustomComponent extends Component {
 }
 ```
 
-Here *SomePage* is not bookmarkable, since it is taking two parameters (_a_, and _b_) explicitly from
+Here `SomePage` is not bookmarkable, since it is taking two parameters (_a_, and _b_) explicitly from
 the processing of the current page, so it has some non-reproducable state. Let's
-assume that SomePage also needs some services that need to be injected. In this
+assume that `SomePage` also needs some services that need to be injected. In this
 case, you can define the following method in your Module:
 
 ```java
@@ -88,10 +88,11 @@ public class CustomComponent extends Component {
    ...
 ```
 
-In short, the injected service constructor becomes invisible to the *CustomComponent*, it only
+In short, the injected service constructor becomes invisible to the `CustomComponent`, it only
 knows to forward the parameters that it needs to know about.
 
-Please also note that wicket serializes the pages usually (if it's a stateful page), so all the injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
+Please also note that wicket serializes the pages usually (if it's a stateful page), so all the
+injected factories and services need to be serializable. Have a look at the [[Serialization]] and [[Propagating Dependencies]] pages.
 
 #### Bookmarkable Pages
 
@@ -125,8 +126,17 @@ if it chooses to.
 
 #### Note on Wicket Best Practices
 
-Using component factories is not considered best practice by Wicket (http://ci.apache.org/projects/wicket/guide/7.x/guide/bestpractices.html#bestpractices_12), because using components usually relies on sub-classing and customizing which can not be done if the component is coming from a factory (instead Wicket recommends reflection-based injection).
+Using component factories is not considered best practice by Wicket
+(http://ci.apache.org/projects/wicket/guide/7.x/guide/bestpractices.html#bestpractices_12),
+because using components usually relies on sub-classing and customizing which can not be done
+if the component is coming from a factory (instead Wicket recommends reflection-based injection).
 
-However, there is a distinction (with a certain grey-area of course) between components that are generic enough that real functionality comes through sub-classing (like Buttons, Events, etc.), and components that already have specific functionality. The former components usually don't need any specific services, since they receive their function externally (sub-classing or models), and therefore can be instantiated. The latter components (like Pages themselves) are usually self-contained and therefore don't need to be sub-classed. Having a factory for these should not result in any inconvenience.
+However, there is a distinction (with a certain grey-area of course) between components that are
+generic enough that real functionality comes through sub-classing (like Buttons, Events, etc.),
+and components that already have specific functionality. The former components usually don't need
+any specific services, since they receive their function externally (sub-classing or models),
+and therefore can be instantiated. The latter components (like Pages themselves) are usually
+self-contained and therefore don't need to be sub-classed. Having a factory for these should not
+result in any inconvenience.
 
 
