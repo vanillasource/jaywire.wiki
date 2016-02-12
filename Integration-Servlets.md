@@ -19,7 +19,7 @@ components registered with `closeWithModule()` will also be closed.
 Servlets are normally instantiated by the container on-demand in which case
 explicit injection would obviously not work. Instead, the `ServletModule`
 offers the method `registerComponents()` to override and register fully
-constructed Servlet objects.
+constructed Servlet objects manually.
 
 ```java
 import com.vanillasource.jaywire.servlet.ServletModule;

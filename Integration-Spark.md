@@ -23,6 +23,8 @@ import static spark.Spark.*;
 public class WebModule extends SparkModule {
    ...
    public void addRoutes() {
+      super.addRoutes();
+
       get("/", new HomePage(getUserService()));
       get("/order", new OrderPage(getUserService(), getOrderService()));
       ...

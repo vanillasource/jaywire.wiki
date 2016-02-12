@@ -1,6 +1,10 @@
-The `jaywire-ee` project provides complete, two-way integration with "standard" Java Enterprise (CDI) containers, supporting session and request scopes and closing registered objects on application shutdown.
+The `jaywire-ee` project provides complete, two-way integration with "standard"
+Java Enterprise (CDI) containers, supporting session and request scopes and
+closing registered objects on application shutdown.
 
-This integration means, that Beans defined through CDI annotations can be used in JayWire modules, and Beans exported explicitly from JayWire modules can be injected into normal CDI beans.
+This integration means, that Beans defined through CDI annotations can be used
+in JayWire modules, and Beans exported explicitly from JayWire modules can be
+injected into normal CDI beans.
 
 ### Exporting Beans
 
@@ -18,9 +22,14 @@ public class ApplicationModule extends EnterpriseModule {
 }
 ```
 
-The integration is triggered through using the Module implementation `com.vanillasource.jaywire.ee.EnterpriseModule` and annotating the resulting Module with `ApplicationScoped`.
+The integration is triggered through using the Module implementation
+`com.vanillasource.jaywire.ee.EnterpriseModule` and annotating the resulting
+Module with `ApplicationScoped`.
 
-In this example `User` is a session scoped object defined in JayWire. This object is exported using the overridden `registerBeans()` method. Exported objects support all normal CDI features like qualifiers, names and stereotypes through different chained method calls (see API for details).
+In this example `User` is a session scoped object defined in JayWire. This
+object is exported using the overridden `registerBeans()` method. Exported
+objects support all normal CDI features like qualifiers, names and stereotypes
+through different chained method calls (see API for details).
 
 The `User` is exported with name, so it can be used for example in JSF pages:
 
@@ -28,7 +37,8 @@ The `User` is exported with name, so it can be used for example in JSF pages:
 The user of the current session is: #{user.name}
 ```
 
-All objects are exported using all classes and interfaces extended and implemented by the class given in the `beanClass` call.
+All objects are exported using all classes and interfaces extended and
+implemented by the class given in the `beanClass` call.
 
 ### Exporting Syntax
 
