@@ -24,13 +24,13 @@ The `Factory<T>` is defined as:
 public interface Factory<T> extends Supplier<T> {
    T get(); // This comes from the Supplier
 
-   default Object getKind() {
+   default String getKind() {
       return getClass().getName();
    }   
 }
 ```
 
-The `get()` method should always return a completely new instance. The `getKind()` method returns an object that can be used to identify which _kind_ of object the factory creates. Note that all the default scopes control instantiation based on the _kind_, for example a singleton creates only 1 instance of each _kind_. The _kind_ object should implement `equals()` and `hashCode()` properly.
+The `get()` method should always return a completely new instance. The `getKind()` method returns a strong that can be used to identify which _kind_ of object the factory creates. Note that all the default scopes control instantiation based on the _kind_, for example a singleton creates only 1 instance of each _kind_.
 
 ### Writing a support interface
 
