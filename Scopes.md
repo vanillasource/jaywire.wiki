@@ -98,10 +98,9 @@ public Supplier<Profiler> getProfilerSupplier() {
 #### Request scope
 
 Request scope is usually used in web contexts to delimit one user request. The
-default implementation in the `StandaloneModule` works by providing an
-`open()` and `close()` methods on the scope object (that can be access through the
-`getRequestScope()` method in the _Module_) that has to be manually called to delimit one
-request. Please visit the [[Integration]] section to see how it integrates
+default implementation in the `StandaloneModule` works by providing explicit methods
+to set a `ServletRequest` instance for the current thread.
+Please visit the [[Integration]] section to see how it integrates
 with existing web frameworks.
 
 ```java
@@ -113,7 +112,7 @@ public Supplier<User> getUserSupplier() {
 #### Session scope
 
 The session scope is also usually used in web contexts. The default implementation
-must be manually controlled with `open()` and `close()` methods. Please visit
+must be manually controlled by passing the current `HttpSession` object. Please visit
 the [[Integration]] page to see how it integrates with existing frameworks.
 
 ```java
