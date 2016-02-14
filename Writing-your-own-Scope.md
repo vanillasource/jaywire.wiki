@@ -71,13 +71,13 @@ public class MyAppModule extends SparkModule implements MySpecialScopeModule, Se
 ```
 ### Serialization
 
-To make your Scope serialization compatible, meaning to make the `Supplier` object returned by `apply()` serializable, you just have to use the `makeSupplierSerializable()` method from the `SerializationSupport` interface. This method wraps the scope and returns another scope in which the `apply()` method returns a special Supplier implementation that stores its captured parameters statically, and references them only indirectly so as to avoid pulling them into the serialization process.
+To make your Scope serialization compatible, meaning to make the `Supplier` object returned by `apply()` serializable, you just have to use the `makeScopeSerializable()` method from the `SerializationSupport` interface. This method wraps the scope and returns another scope in which the `apply()` method returns a special `Supplier` implementation that stores its captured parameters statically, and references them only indirectly so as to avoid pulling them into the serialization process.
 
 ```java
 public interface MySpecialScopeModule extends MySpecialScopeSupport, SerializationSupport {
    @Override
    default Scope getMySpecialScope() {
-      return makeSerializableSingleton( () -> new MySpecialScopeImpl(...) );
+      return makeScopeSerializableSingleton( () -> new MySpecialScopeImpl(...) );
    }
 }
 ```
