@@ -11,7 +11,7 @@ It is available under following coordinates:
 <dependency>
    <groupId>com.vanillasource.jaywire</groupId>
    <artifactId>jaywire-spark</artifactId>
-   <version>1.0.3</version>
+   <version>1.1.0</version>
 </dependency>
 ```
 

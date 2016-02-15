@@ -5,7 +5,7 @@ the `ServletModule` from the following dependency:
 <dependency>
    <groupId>com.vanillasource.jaywire</groupId>
    <artifactId>jaywire-servlet</artifactId>
-   <version>1.0.3</version>
+   <version>1.1.0</version>
 </dependency>
 ```
 
