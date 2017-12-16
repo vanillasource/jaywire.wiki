@@ -20,7 +20,7 @@ However, what if there is a ModuleC (could be the top-level Application) that wa
 
 ```java
 // This would not work!
-public class ModuleC extends ServiceA, ServiceB { // Oops!
+public class ModuleC extends ModuleA, ModuleB { // Oops!
    public ServiceC getServiceC() {
       return singleton( () -> new ServiceC(getServiceA(), getServiceB()) );
    }
@@ -52,7 +52,7 @@ public interface ModuleB extends SingletonScopeSupport {
 This is still the same functionality, with minor changes in syntax. But with these modifications, _ModuleC_ can actually depend on both modules now:
 
 ```java
-public interface ModuleC extends ServiceA, ServiceB {
+public interface ModuleC extends ModuleA, ModuleB {
    default ServiceC getServiceC() {
       return singleton( () -> new ServiceC(getServiceA(), getServiceB()) );
    }
