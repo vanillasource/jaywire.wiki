@@ -27,6 +27,6 @@ Use the try-with-resources construct to be sure to close all the module:
 
 ```java
 try ( MyAppModule myAppModule = new MyAppModule() ) {
-   myAppModule.getMainThread().start();
+   myAppModule.getMainThread().run();
 }
 ```
